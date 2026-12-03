@@ -6,7 +6,7 @@
       "title": "next post: Pelamar CASN 2023 Diminta Tidak Bertransaksi dengan Oknum Seleksi",
       "url": "https://www.bkn.go.id/pelamar-casn-2023-diminta-tidak-bertransaksi-dengan-oknum-seleksi/",
       "source": "BKN",
-      "fetched_at": "2026-12-03T06:53:33.218277+00:00",
+      "fetched_at": "2026-12-03T06:54:24.924197+00:00",
       "first_seen_at": "2026-12-03T06:52:19.741460+00:00",
       "published_at": null
     },
@@ -15,7 +15,7 @@
       "title": "Pelamar CASN Diminta Tidak Bertransaksi dengan Oknum Seleksi",
       "url": "https://www.bkn.go.id/pelamar-casn-diminta-tidak-bertransaksi-dengan-oknum-seleksi/",
       "source": "BKN",
-      "fetched_at": "2026-12-03T06:53:32.418244+00:00",
+      "fetched_at": "2026-12-03T06:54:22.431221+00:00",
       "first_seen_at": "2026-12-03T06:52:17.207797+00:00",
       "published_at": "2023-10-19T03:54:28+00:00"
     },
@@ -33,8 +33,8 @@
     {
       "source": "BKN",
       "status": "ok",
-      "checked_at": "2026-12-03T06:53:35.685840+00:00",
-      "last_success_at": "2026-12-03T06:53:35.685840+00:00",
+      "checked_at": "2026-12-03T06:54:26.028918+00:00",
+      "last_success_at": "2026-12-03T06:54:26.028918+00:00",
       "reason": "Tidak ada tautan relevan ditemukan; halaman dinamis dapat memerlukan pemeriksaan manual"
     },
     {
@@ -128,7 +128,7 @@
       "max_pdfs": 10
     }
   ],
-  "exported_at": "2026-12-03T06:53:35.692728+00:00",
+  "exported_at": "2026-12-03T06:54:26.036917+00:00",
   "documents": [
     {
       "id": "cf5336bfb27cf5643a277d4c20583561887b4fe98019a14cfcf193b5b556370b",
@@ -136,7 +136,7 @@
       "url": "https://www.bkn.go.id/storage/2023/10/SIARAN-PERS-Nomor-014_RILIS_BKN_X_2023.pdf",
       "checksum": "120aaf2fc80c4723f4a8c65cb1be9602ed03c4fb875affd947818e6023c400ce",
       "version": 1,
-      "fetched_at": "2026-12-03T06:53:35.617197+00:00"
+      "fetched_at": "2026-12-03T06:54:25.960507+00:00"
     }
   ],
   "attachments": [
