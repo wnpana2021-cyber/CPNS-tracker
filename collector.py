@@ -275,7 +275,7 @@ def collect(source, connection, storage):
                         continue
                     link = urldefrag(urljoin(final_url, href))[0]
                     parsed = urlsplit(link)
-                    if link == final_url:
+                    if link == final_url or link in visited:
                         continue
                     if parsed.scheme != 'https' or parsed.hostname not in source['domains']:
                         continue
