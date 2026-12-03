@@ -1,1 +1,62 @@
-[{"name":"BKN","url":"https://www.bkn.go.id/","enabled":true},{"name":"PANRB","url":"https://www.menpan.go.id/","enabled":true},{"name":"Kemensetneg","url":"https://www.setneg.go.id/","enabled":true},{"name":"SSCASN","url":"https://sscasn.bkn.go.id/","enabled":false},{"name":"JDIH PANRB","url":"https://jdih.menpan.go.id/","enabled":false}]
+[
+  {
+    "name": "BKN",
+    "url": "https://www.bkn.go.id/",
+    "enabled": true,
+    "id": "bkn",
+    "domains": [
+      "www.bkn.go.id"
+    ],
+    "extra_urls": [],
+    "max_pages": 20,
+    "max_pdfs": 10
+  },
+  {
+    "name": "PANRB",
+    "url": "https://www.menpan.go.id/",
+    "enabled": true,
+    "id": "panrb",
+    "domains": [
+      "www.menpan.go.id"
+    ],
+    "extra_urls": [],
+    "max_pages": 20,
+    "max_pdfs": 10
+  },
+  {
+    "name": "Kemensetneg",
+    "url": "https://www.setneg.go.id/",
+    "enabled": true,
+    "id": "setneg",
+    "domains": [
+      "www.setneg.go.id"
+    ],
+    "extra_urls": [],
+    "max_pages": 20,
+    "max_pdfs": 10
+  },
+  {
+    "name": "SSCASN",
+    "url": "https://sscasn.bkn.go.id/",
+    "enabled": true,
+    "id": "sscasn",
+    "domains": [
+      "sscasn.bkn.go.id"
+    ],
+    "extra_urls": [],
+    "max_pages": 20,
+    "max_pdfs": 10
+  },
+  {
+    "name": "JDIH PANRB",
+    "url": "https://jdih.menpan.go.id/",
+    "enabled": true,
+    "id": "jdih-panrb",
+    "domains": [
+      "jdih.menpan.go.id"
+    ],
+    "extra_urls": [],
+    "max_pages": 20,
+    "max_pdfs": 10
+  }
+]

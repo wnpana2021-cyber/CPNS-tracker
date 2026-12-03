@@ -1,11 +1,8 @@
-import os, sqlite3, json, hashlib, threading, time, re, csv, sys
+import os, sqlite3, json, hashlib, csv, sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from datetime import datetime, timezone
-from urllib.parse import urljoin,urlparse
-from urllib.robotparser import RobotFileParser
-from urllib.request import Request,urlopen
-from html.parser import HTMLParser
+from urllib.parse import urlparse
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 ROOT=Path(__file__).resolve().parent
 DB=Path(os.getenv('DB_PATH',str(ROOT/'data'/'tracker.db')))
@@ -15,41 +12,11 @@ def connect():
 def now(): return datetime.now(timezone.utc).isoformat()
 with connect() as c: c.executescript((ROOT/'schema.sql').read_text())
 SOURCES=json.loads((ROOT/'sources.json').read_text())
-UA='CPNSTracker/1.0'
+import collector
+with connect() as connection:
+ collector.migrate(connection)
 def official(url):
  p=urlparse(url); return p.scheme=='https' and bool(p.hostname) and p.hostname.endswith('.go.id') and not p.username and not p.password
-class Links(HTMLParser):
- def __init__(self): super().__init__(); self.href=None; self.parts=[]; self.links=[]
- def handle_starttag(self,tag,attrs):
-  if tag=='a': self.href=dict(attrs).get('href'); self.parts=[]
- def handle_data(self,s):
-  if self.href: self.parts.append(s)
- def handle_endtag(self,tag):
-  if tag=='a' and self.href: self.links.append((self.href,' '.join(' '.join(self.parts).split()))); self.href=None
-
-def fetch(url):
- if not official(url): raise ValueError('Nonofficial URL')
- with urlopen(Request(url,headers={'User-Agent':UA}),timeout=20) as r:
-  if not official(r.geturl()): raise ValueError('Nonofficial redirect')
-  return r.read(2000000).decode('utf-8','replace')
-def sync():
- for s in SOURCES:
-  if not s['enabled']: continue
-  try:
-   u=s['url']; p=urlparse(u); rp=RobotFileParser(); rp.parse(fetch(f'{p.scheme}://{p.netloc}/robots.txt').splitlines())
-   if not rp.can_fetch(UA,u): raise ValueError('robots.txt disallows access')
-   parser=Links(); parser.feed(fetch(u)); count=0
-   with connect() as c:
-    for href,title in parser.links:
-     link=urljoin(u,href)
-     if official(link) and len(title)>20 and re.search(r'\b(CPNS|CASN|SSCASN)\b',title,re.I):
-      c.execute('INSERT OR REPLACE INTO announcements VALUES(?,?,?,?,?)',(hashlib.sha256(link.encode()).hexdigest(),title,link,s['name'],now())); count+=1
-    c.execute('INSERT OR REPLACE INTO sync_log VALUES(?,?,?,?)',(s['name'],'ok',now(),f'{count} tautan ditemukan; bukan verifikasi isi'))
-  except Exception as e:
-   with connect() as c: c.execute('INSERT OR REPLACE INTO sync_log VALUES(?,?,?,?)',(s['name'],'error',now(),str(e)[:300]))
-  time.sleep(2)
-def loop():
- while True: sync(); time.sleep(max(1800,int(os.getenv('SYNC_INTERVAL','3600'))))
 def import_csv(path):
  with open(path,encoding='utf-8-sig',newline='') as f, connect() as c:
   for r in csv.DictReader(f):
@@ -63,13 +30,17 @@ def public_data():
         connection.execute('BEGIN')
         formations = connection.execute('SELECT * FROM formations ORDER BY id')
         announcements = connection.execute('SELECT * FROM announcements ORDER BY fetched_at DESC, id')
-        logs = connection.execute('SELECT source, status, checked_at FROM sync_log ORDER BY source')
+        logs = connection.execute('SELECT source, status, checked_at, last_success_at, reason FROM sync_log ORDER BY source')
+        documents = connection.execute('SELECT * FROM documents ORDER BY fetched_at DESC')
+        attachments = connection.execute('SELECT * FROM announcement_documents')
         return {
             'formations': [dict(row) for row in formations],
             'announcements': [dict(row) for row in announcements],
             'sync_log': [dict(row) for row in logs],
             'sources': SOURCES,
             'exported_at': now(),
+            'documents': [dict(row) for row in documents],
+            'attachments': [dict(row) for row in attachments],
         }
 
 def export_snapshot():
@@ -95,8 +66,7 @@ class Handler(SimpleHTTPRequestHandler):
   else: super().do_GET()
 if __name__=='__main__':
  if len(sys.argv)>1 and sys.argv[1]=='import': import_csv(sys.argv[2])
- elif len(sys.argv)>1 and sys.argv[1]=='sync': sync()
+ elif len(sys.argv)>1 and sys.argv[1]=='sync': collector.run(SOURCES, connect, DB.parent, export_snapshot, sys.argv[2:])
  elif sys.argv[1:] == ['export']: export_snapshot()
  else:
-  if os.getenv('AUTO_SYNC','0')=='1': threading.Thread(target=loop,daemon=True).start()
   ThreadingHTTPServer(('0.0.0.0',int(os.getenv('PORT','8080'))),Handler).serve_forever()

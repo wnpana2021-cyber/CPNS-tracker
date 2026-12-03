@@ -1,4 +1,4 @@
-const CACHE = 'cpns-v2';
+const CACHE = 'cpns-v3';
 const DATA = '/api/data';
 const SHELL = ['/', '/app.js', '/style.css', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 

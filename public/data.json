@@ -1,33 +1,148 @@
 {
   "formations": [],
-  "announcements": [],
-  "sync_log": [],
+  "announcements": [
+    {
+      "id": "647ace75945ba8e7d1595140d1b7bcc2d95a10db7d1d0cf9bb36dcd66975e803",
+      "title": "next post: Pelamar CASN 2023 Diminta Tidak Bertransaksi dengan Oknum Seleksi",
+      "url": "https://www.bkn.go.id/pelamar-casn-2023-diminta-tidak-bertransaksi-dengan-oknum-seleksi/",
+      "source": "BKN",
+      "fetched_at": "2026-12-03T06:53:33.218277+00:00",
+      "first_seen_at": "2026-12-03T06:52:19.741460+00:00",
+      "published_at": null
+    },
+    {
+      "id": "def56c5ac525a2b0af7b89fd879d1aa1bb416e285c43cf5701f7e83cd0977b36",
+      "title": "Pelamar CASN Diminta Tidak Bertransaksi dengan Oknum Seleksi",
+      "url": "https://www.bkn.go.id/pelamar-casn-diminta-tidak-bertransaksi-dengan-oknum-seleksi/",
+      "source": "BKN",
+      "fetched_at": "2026-12-03T06:53:32.418244+00:00",
+      "first_seen_at": "2026-12-03T06:52:17.207797+00:00",
+      "published_at": "2023-10-19T03:54:28+00:00"
+    },
+    {
+      "id": "00c87083bdbb8ea93b9954f6cc29cbcf32f98c3cdd77fbd5283d5b715780cf0b",
+      "title": "Pemerintah Umumkan Pembukaan Seleksi CPNS 2026, Siapkan 154.052 Formasi",
+      "url": "https://www.setneg.go.id/baca/index/pemerintah_umumkan_pembukaan_seleksi_cpns_2026_siapkan_154052_formasi",
+      "source": "Kemensetneg",
+      "fetched_at": "2026-12-03T06:52:32.483837+00:00",
+      "first_seen_at": "2026-12-03T06:52:30.355562+00:00",
+      "published_at": null
+    }
+  ],
+  "sync_log": [
+    {
+      "source": "BKN",
+      "status": "ok",
+      "checked_at": "2026-12-03T06:53:35.685840+00:00",
+      "last_success_at": "2026-12-03T06:53:35.685840+00:00",
+      "reason": "Tidak ada tautan relevan ditemukan; halaman dinamis dapat memerlukan pemeriksaan manual"
+    },
+    {
+      "source": "JDIH PANRB",
+      "status": "ok",
+      "checked_at": "2026-12-03T06:52:37.351649+00:00",
+      "last_success_at": "2026-12-03T06:52:37.351649+00:00",
+      "reason": "Tidak ada tautan relevan ditemukan; halaman dinamis dapat memerlukan pemeriksaan manual"
+    },
+    {
+      "source": "Kemensetneg",
+      "status": "ok",
+      "checked_at": "2026-12-03T06:52:32.554294+00:00",
+      "last_success_at": "2026-12-03T06:52:32.554294+00:00",
+      "reason": "Selesai"
+    },
+    {
+      "source": "PANRB",
+      "status": "error",
+      "checked_at": "2026-12-03T06:52:23.048706+00:00",
+      "last_success_at": null,
+      "reason": "Sebagian halaman gagal atau dibatasi"
+    },
+    {
+      "source": "SSCASN",
+      "status": "ok",
+      "checked_at": "2026-12-03T06:52:34.743605+00:00",
+      "last_success_at": "2026-12-03T06:52:34.743605+00:00",
+      "reason": "Tidak ada tautan relevan ditemukan; halaman dinamis dapat memerlukan pemeriksaan manual"
+    }
+  ],
   "sources": [
     {
       "name": "BKN",
       "url": "https://www.bkn.go.id/",
-      "enabled": true
+      "enabled": true,
+      "id": "bkn",
+      "domains": [
+        "www.bkn.go.id"
+      ],
+      "extra_urls": [],
+      "max_pages": 20,
+      "max_pdfs": 10
     },
     {
       "name": "PANRB",
       "url": "https://www.menpan.go.id/",
-      "enabled": true
+      "enabled": true,
+      "id": "panrb",
+      "domains": [
+        "www.menpan.go.id"
+      ],
+      "extra_urls": [],
+      "max_pages": 20,
+      "max_pdfs": 10
     },
     {
       "name": "Kemensetneg",
       "url": "https://www.setneg.go.id/",
-      "enabled": true
+      "enabled": true,
+      "id": "setneg",
+      "domains": [
+        "www.setneg.go.id"
+      ],
+      "extra_urls": [],
+      "max_pages": 20,
+      "max_pdfs": 10
     },
     {
       "name": "SSCASN",
       "url": "https://sscasn.bkn.go.id/",
-      "enabled": false
+      "enabled": true,
+      "id": "sscasn",
+      "domains": [
+        "sscasn.bkn.go.id"
+      ],
+      "extra_urls": [],
+      "max_pages": 20,
+      "max_pdfs": 10
     },
     {
       "name": "JDIH PANRB",
       "url": "https://jdih.menpan.go.id/",
-      "enabled": false
+      "enabled": true,
+      "id": "jdih-panrb",
+      "domains": [
+        "jdih.menpan.go.id"
+      ],
+      "extra_urls": [],
+      "max_pages": 20,
+      "max_pdfs": 10
     }
   ],
-  "exported_at": "2026-12-03T06:28:24.445140+00:00"
+  "exported_at": "2026-12-03T06:53:35.692728+00:00",
+  "documents": [
+    {
+      "id": "cf5336bfb27cf5643a277d4c20583561887b4fe98019a14cfcf193b5b556370b",
+      "source": "BKN",
+      "url": "https://www.bkn.go.id/storage/2023/10/SIARAN-PERS-Nomor-014_RILIS_BKN_X_2023.pdf",
+      "checksum": "120aaf2fc80c4723f4a8c65cb1be9602ed03c4fb875affd947818e6023c400ce",
+      "version": 1,
+      "fetched_at": "2026-12-03T06:53:35.617197+00:00"
+    }
+  ],
+  "attachments": [
+    {
+      "announcement_id": "def56c5ac525a2b0af7b89fd879d1aa1bb416e285c43cf5701f7e83cd0977b36",
+      "document_id": "cf5336bfb27cf5643a277d4c20583561887b4fe98019a14cfcf193b5b556370b"
+    }
+  ]
 }
