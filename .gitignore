@@ -1,0 +1,15 @@
+.env*
+*.env
+*.env.*
+data/
+*.db
+*.db-*
+*.sqlite*
+*.csv
+!import-template.csv
+.vercel/
+tasks/
+log.md
+log-*.md
+lessons.md
+__pycache__/

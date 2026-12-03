@@ -1,0 +1,33 @@
+{
+  "formations": [],
+  "announcements": [],
+  "sync_log": [],
+  "sources": [
+    {
+      "name": "BKN",
+      "url": "https://www.bkn.go.id/",
+      "enabled": true
+    },
+    {
+      "name": "PANRB",
+      "url": "https://www.menpan.go.id/",
+      "enabled": true
+    },
+    {
+      "name": "Kemensetneg",
+      "url": "https://www.setneg.go.id/",
+      "enabled": true
+    },
+    {
+      "name": "SSCASN",
+      "url": "https://sscasn.bkn.go.id/",
+      "enabled": false
+    },
+    {
+      "name": "JDIH PANRB",
+      "url": "https://jdih.menpan.go.id/",
+      "enabled": false
+    }
+  ],
+  "exported_at": "2026-12-03T06:28:24.445140+00:00"
+}
