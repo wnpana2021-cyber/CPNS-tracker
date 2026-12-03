@@ -271,6 +271,7 @@ def collect(source, connection, storage):
                     connection.execute('UPDATE announcements SET published_at=? WHERE id=?',
                                        (parser.published_at, parent))
                 for href, title in parser.links:
+                    title = re.sub(r'^(?:next|previous) post:\s*', '', title, flags=re.I)
                     if href.startswith('#'):
                         continue
                     link = urldefrag(urljoin(final_url, href))[0]
